@@ -6,9 +6,9 @@ app = Flask(__name__)
 # MySQL database configuration
 db = mysql.connector.connect(
     host="localhost",
-    user="root",
-    password="1234",
-    database="university1"
+    user="your user name ",
+    password="your password",
+    database="your database name"
 )
 
 @app.route('/')
