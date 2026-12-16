@@ -69,19 +69,11 @@ The University Database Management System is designed to simplify the storage an
 ## 📂 Project Structure
 
 ```text
-University-Database-System/
-│
-├── app.py
-├── templates/
-│   └── index.html
-│
-├── static/
-│   └── assets
-│
-├── database/
-│   └── university.sql
-│
-├── requirements.txt
+University-DBMS/
+├── University/
+│   ├── app.py
+│   ├── templates/
+│   └── requirements.txt
 ├── README.md
 └── .gitignore
 ```
@@ -93,8 +85,8 @@ University-Database-System/
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/your-username/University-Database-System.git
-cd University-Database-System
+git clone https://github.com/Jadon0509/University-DBMS.git
+cd University-DBMS/University
 ```
 
 ### 2. Install Dependencies
@@ -116,16 +108,16 @@ pip install -r requirements.txt
 CREATE DATABASE university1;
 ```
 
-Import your SQL schema into MySQL.
+Import your schema into this database before starting Flask. The repository does not include a SQL dump. Check the tables and relationships below against the queries in [app.py](University/app.py).
 
 ### 4. Configure Database Connection
 
-Update the credentials in `app.py`:
+For local development, set the connection details in `app.py`. Keep real credentials out of commits and use a dedicated database user.
 
 ```python
 db = mysql.connector.connect(
     host="localhost",
-    user="root",
+    user="university_app",
     password="your_password",
     database="university1"
 )
