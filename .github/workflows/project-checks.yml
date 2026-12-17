@@ -1,0 +1,48 @@
+name: Project checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          cd University
+          python -m pip install -r requirements.txt
+          sudo systemctl start mysql
+          export MYSQL_USER=root MYSQL_PASSWORD=root MYSQL_DATABASE=university_ci
+          MYSQL_PWD="$MYSQL_PASSWORD" mysql -u root -e 'CREATE DATABASE university_ci'
+          MYSQL_PWD="$MYSQL_PASSWORD" mysql -u root university_ci < schema.sql
+          python - <<'PY'
+          from app import app, FORMS
+          client = app.test_client()
+          page = client.get('/')
+          assert page.status_code == 200
+          for table in FORMS:
+              assert f'/{table}_submit' in page.get_data(as_text=True)
+              assert client.post('/'+table+'_submit', data={}).status_code == 400
+          def post(table, values, expected=303):
+              result = client.post('/'+table+'_submit', data=dict(zip(FORMS[table], values.split())))
+              assert result.status_code == expected, (table, result.status_code, result.data)
+          post('classroom','North A 30')
+          post('classroom','North A 30',409)
+          post('department','CS North 300')
+          post('course','CS1 Intro CS 3')
+          post('course','CS2 Advanced CS 3')
+          post('instructor','I1 Alex CS 100')
+          post('student','S1 Kim CS 20')
+          post('time_slot','T1 Mon 9 30 10 30')
+          post('section','CS1 A Fall 2026 North A T1')
+          post('teaches','I1 CS1 A Fall 2026')
+          post('takes','S1 CS1 A Fall 2026 B')
+          post('advisor','S1 I1')
+          post('prereq','CS2 CS1')
+          post('prereq','CS1 CS1',400)
+          PY
