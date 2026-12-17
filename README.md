@@ -72,6 +72,7 @@ The University Database Management System is designed to simplify the storage an
 University-DBMS/
 ├── University/
 │   ├── app.py
+│   ├── schema.sql
 │   ├── templates/
 │   └── requirements.txt
 ├── README.md
@@ -108,20 +109,23 @@ pip install -r requirements.txt
 CREATE DATABASE university1;
 ```
 
-Import your schema into this database before starting Flask. The repository does not include a SQL dump. Check the tables and relationships below against the queries in [app.py](University/app.py).
+Use a new empty MySQL 8.0.16+ database. From the University folder import [schema.sql](University/schema.sql) once with an account allowed to create tables.
 
-### 4. Configure Database Connection
-
-For local development, set the connection details in `app.py`. Keep real credentials out of commits and use a dedicated database user.
-
-```python
-db = mysql.connector.connect(
-    host="localhost",
-    user="university_app",
-    password="your_password",
-    database="university1"
-)
+```bash
+mysql -u your_setup_user -p university1 < schema.sql
 ```
+
+### 4. Configure the local connection
+
+Set the following in Bash with a dedicated application account that can insert records in university1. The password prompt hides what you type. Keep the server local. The forms are intended for classroom use with fictional records.
+
+```bash
+export MYSQL_HOST=127.0.0.1 MYSQL_USER=university_app MYSQL_DATABASE=university1
+read -rsp 'MySQL password ' MYSQL_PASSWORD
+export MYSQL_PASSWORD
+```
+
+Insert a classroom, department and time slot first. Then add courses, students and instructors. Create a section before registering students or assigning instructors. Each time slot ID represents one same-day interval.
 
 ### 5. Run Application
 
