@@ -306,6 +306,9 @@
 </head>
 
 <body>
+    {% for message in get_flashed_messages() %}
+    <div role="status" style="position:fixed;top:12px;right:12px;background:#064e3b;color:white;padding:12px;z-index:100">{{ message }}</div>
+    {% endfor %}
     <div class="container" id="top">
         <div class="nav">
             <h1>uninversity database</h1>
@@ -351,7 +354,7 @@
                     </div>
 
                     <div class="inpbox">
-                        <input type="submit" value="Submit" onclick="myfun()" />
+                        <input type="submit" value="Submit" />
                     </div>
                 </form>
             </div>
@@ -378,7 +381,7 @@
                     </div>
 
                     <div class="inpbox">
-                        <input type="submit" value="Submit" onclick="myfun()" />
+                        <input type="submit" value="Submit" />
                     </div>
                 </form>
             </div>
@@ -405,7 +408,7 @@
                         <input type="number" id="credits" name="credits" required placeholder="enter credits" />
                     </div>
                     <div class="inpbox">
-                        <input type="submit" value="Submit" onclick="myfun()" />
+                        <input type="submit" value="Submit" />
                     </div>
                 </form>
             </div>
@@ -435,7 +438,7 @@
 
                     </div>
                     <div class="inpbox">
-                        <input type="submit" value="Submit" onclick="myfun()">
+                        <input type="submit" value="Submit">
 
                     </div>
                 </form>
@@ -482,7 +485,7 @@
 
                     </div>
                     <div class="inpbox">
-                        <input type="submit" value="Submit" onclick="myfun()">
+                        <input type="submit" value="Submit">
 
                     </div>
                 </form>
@@ -519,7 +522,7 @@
 
                     </div>
                     <div class="inpbox">
-                        <input type="submit" value="Submit" onclick="myfun()">
+                        <input type="submit" value="Submit">
 
                     </div>
                 </form>
@@ -552,7 +555,7 @@
 
                     </div>
                     <div class="inpbox">
-                        <input type="submit" value="Submit" onclick="myfun()">
+                        <input type="submit" value="Submit">
 
                     </div>
                 </form>
@@ -595,7 +598,7 @@
 
                     </div>
                     <div class="inpbox">
-                        <input type="submit" value="Submit" onclick="myfun()">
+                        <input type="submit" value="Submit">
 
                     </div>
                 </form>
@@ -617,7 +620,7 @@
 
                     </div>
                     <div class="inpbox">
-                        <input type="submit" value="Submit" onclick="myfun()">
+                        <input type="submit" value="Submit">
 
                     </div>
                 </form>
@@ -660,7 +663,7 @@
 
                     </div>
                     <div class="inpbox">
-                        <input type="submit" value="Submit" onclick="myfun()">
+                        <input type="submit" value="Submit">
 
                     </div>
                 </form>
@@ -683,7 +686,7 @@
 
                     </div>
                     <div class="inpbox">
-                        <input type="submit" value="Submit" onclick="myfun()">
+                        <input type="submit" value="Submit">
 
                     </div>
                 </form>
@@ -691,11 +694,7 @@
         </div>
     </div>
 
-    <script>
-        function myfun() {
-            window.alert("Successfully Submitted !");
-        }
-    </script>
+
 </body>
 
 </html>
